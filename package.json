@@ -12,7 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run test:unit && npm run test:districts:content",
-    "test:unit": "tsx --test \"scripts/**/*.test.ts\" \"src/**/*.test.ts\" && node --test \"scripts/**/*.test.mjs\" \"src/**/*.test.mjs\"",
+    "test:unit": "tsx --test \"scripts/**/*.test.ts\" \"src/**/*.test.ts\" && node --test \"scripts/**/*.test.mjs\" \"src/**/*.test.mjs\" \"packages/**/*.test.mjs\"",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build",
     "payload": "payload",
     "generate:importmap": "payload generate:importmap",
@@ -75,7 +75,8 @@
   },
   "overrides": {
     "monaco-editor": {
-      "dompurify": "3.4.17"
-    }
+      "dompurify": "3.5.1"
+    },
+    "ws": "8.23.1"
   }
 }
