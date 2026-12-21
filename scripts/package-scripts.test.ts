@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { subset } from "semver";
 
 const { devDependencies, scripts } = JSON.parse(
   readFileSync("package.json", "utf8"),
@@ -83,20 +84,15 @@ test("TESTS-INFRA-4: .nvmrc is the exact engines minimum and meets Payload's flo
   const [, floor, nextMajor] = minimum;
   assert.equal(readFileSync(".nvmrc", "utf8").trim(), floor);
   assert.equal(Number(floor.split(".")[0]) + 1, Number(nextMajor));
-  // Payload declares "^22.x || >=24.22.1"; the project floor may not be
-  // lower than its Node 24 branch.
+  // Respect each supported major and its own floor, including caret ranges.
   const payloadEngines = (
     JSON.parse(readFileSync("node_modules/payload/package.json", "utf8")) as {
       engines: { node: string };
     }
   ).engines.node;
-  const payloadFloor = />=(\d+)\.(\d+)\.(\d+)/.exec(payloadEngines);
-  assert.ok(payloadFloor, payloadEngines);
-  const asNumber = (parts: string[]) =>
-    parts.reduce((total, part) => total * 1000 + Number(part), 0);
   assert.ok(
-    asNumber(floor.split(".")) >= asNumber(payloadFloor.slice(1)),
-    `${floor} is below Payload's ${payloadEngines}`,
+    subset(engines.node, payloadEngines),
+    `${engines.node} is not contained in Payload's ${payloadEngines}`,
   );
 });
 

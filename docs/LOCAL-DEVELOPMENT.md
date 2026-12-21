@@ -2,7 +2,7 @@
 
 ## Gerekli yerel ortam
 
-- Node.js 24, en az 24.22.1 (Payload 3.92 bu güvenlik sürümünü şart koşar). Alt sınır `package.json` içindeki `engines` alanındadır; `.nvmrc` aynı sürümü tam olarak (`24.22.1`) yazar ve CI bu sürümle çalışır. nvm kullanıyorsanız `nvm install` çalıştırın: `.nvmrc` dosyasını okur, bu sürümü gerekirse kurar ve etkinleştirir. Daha yeni bir 24.x de desteklenir. `scripts/package-scripts.test.ts` iki değerin ayrışmasını yakalar. `node --version` 24.22.1'in altındaysa önce Node'u güncelleyin; `npm` bunu henüz kendiliğinden durdurmaz (bkz. `docs/NEXT-STEPS.md`, sahip kararları).
+- Node.js 24, en az 24.22.3 (Payload 3.97 bu alt sınırı gerektirir). Alt sınır `package.json` içindeki `engines` alanındadır; `.nvmrc` aynı sürümü tam olarak (`24.22.3`) yazar ve CI bu sürümle çalışır. nvm kullanıyorsanız `nvm install` çalıştırın: `.nvmrc` dosyasını okur, bu sürümü gerekirse kurar ve etkinleştirir. Daha yeni bir 24.x de desteklenir. `scripts/package-scripts.test.ts` iki değerin ayrışmasını yakalar. `node --version` 24.22.3'in altındaysa önce Node'u güncelleyin; `npm` bunu henüz kendiliğinden durdurmaz (bkz. `docs/NEXT-STEPS.md`, sahip kararları).
 - npm 11 (Node.js 24 ile gelir) ve Git gereklidir.
 
 ## İlk kurulum
